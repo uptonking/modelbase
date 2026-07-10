@@ -1,0 +1,10 @@
+/* 1. Move the *cell contents* (the input) to the left */
+.bases-number-left .bases-td .bases-table-cell[data-property-type="number"] {
+  justify-content: flex-start !important; /* was likely flex-end */
+  text-align: left !important;
+}
+
+/* 2. Make the *text inside the input* left-aligned */
+.bases-number-left .bases-td .bases-table-cell[data-property-type="number"] .metadata-input-number {
+  text-align: left !important;
+}

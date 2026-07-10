@@ -1,0 +1,44 @@
+filters:
+  and:
+    - file.tags.contains("ModelProvider")
+formulas:
+  Brand: image(Logo)
+views:
+  - type: table
+    name: LLM Labs
+    groupBy:
+      property: Region
+      direction: DESC
+    order:
+      - formula.Brand
+      - file.name
+      - Website URL
+      - Region
+      - Founded
+      - Popular Models
+      - Chat Playground URL
+      - API BASE URL
+      - GitHUB URL
+      - Huggingface URL
+      - Pricing URL
+      - Docs URL
+      - Description
+    columnSize:
+      formula.Brand: 44
+      file.name: 84
+      note.Website URL: 117
+      note.Region: 49
+      note.Founded: 62
+      note.Popular Models: 188
+  - type: cards
+    name: Model Labs
+    order:
+      - file.name
+      - Popular Models
+      - Founded
+      - Description
+      - Website URL
+      - API BASE URL
+    image: formula.Brand
+    cardSize: 250
+    imageAspectRatio: 0.95

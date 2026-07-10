@@ -1,0 +1,138 @@
+filters:
+  and:
+    - file.hasTag("LargeLanguageModel")
+formulas:
+  Total Parameters: if(note["Total Parameters"], note["Total Parameters"]+"B","")
+  Active Parameters: if(note["Active Parameters"],note["Active Parameters"]+"B","")
+  Untitled: ""
+  Logo: image(Logo)
+properties:
+  file.name:
+    displayName: Model
+views:
+  - type: table
+    name: Models
+    order:
+      - formula.Logo
+      - file.name
+      - Capabilities
+      - Arch Type
+      - formula.Total Parameters
+      - formula.Active Parameters
+      - Context Length
+      - Input Price(/1M)
+      - Input Cache Hit Price(/1M)
+      - Architecture
+      - Reasoning
+      - Features
+      - Open Model
+      - License
+      - Authors
+      - Initial Release Date
+      - Release Date
+      - Model Weight URL
+    sort:
+      - property: Initial Release Date
+        direction: DESC
+    columnSize:
+      formula.Logo: 38
+      file.name: 135
+      note.Capabilities: 100
+      note.Arch Type: 65
+      formula.Total Parameters: 68
+      formula.Active Parameters: 77
+      note.Context Length: 88
+      note.Input Price(/1M): 53
+      note.Input Cache Hit Price(/1M): 76
+      note.Architecture: 182
+      note.Reasoning: 132
+      note.License: 96
+      note.Authors: 84
+  - type: table
+    name: Trending Models
+    order:
+      - formula.Logo
+      - file.name
+      - Capabilities
+      - Arch Type
+      - formula.Total Parameters
+      - formula.Active Parameters
+      - Context Length
+      - Input Price
+      - Input Cache Hit Price
+      - Features
+      - Reasoning
+      - Open Model
+      - License
+      - Architecture
+      - Authors
+      - Initial Release Date
+      - Release Date
+      - Model Weight URL
+    sort:
+      - property: Input Price
+        direction: DESC
+      - property: Initial Release Date
+        direction: DESC
+    limit: 12
+    columnSize:
+      formula.Logo: 7
+      file.name: 135
+      note.Capabilities: 100
+      note.Arch Type: 65
+      formula.Total Parameters: 60
+      formula.Active Parameters: 49
+      note.Context Length: 88
+      note.Input Price: 56
+      note.Input Cache Hit Price: 68
+      note.Features: 68
+      note.Reasoning: 86
+      note.License: 96
+      note.Architecture: 100
+      note.Authors: 84
+  - type: table
+    name: Models By Maker
+    groupBy:
+      property: Authors
+      direction: ASC
+    order:
+      - file.name
+      - Capabilities
+      - Arch Type
+      - Total Parameters
+      - Active Parameters
+      - Context Length
+      - Input Price(/1M)
+      - Input Cache Hit Price(/1M)
+      - Architecture
+      - Reasoning
+      - Features
+      - Open Model
+      - License
+      - Authors
+      - Release Date
+      - Initial Release Date
+      - Model Weight URL
+    sort:
+      - property: Input Cache Hit Price(/1M)
+        direction: ASC
+      - property: Input Price(/1M)
+        direction: DESC
+    columnSize:
+      file.name: 135
+      note.Capabilities: 100
+      note.Arch Type: 65
+      note.Total Parameters: 55
+      note.Active Parameters: 47
+      note.Context Length: 88
+      note.Input Price(/1M): 53
+      note.Input Cache Hit Price(/1M): 76
+      note.Architecture: 182
+      note.Reasoning: 132
+      note.License: 96
+      note.Authors: 84
+  - type: list
+    name: model list
+    filters:
+      and:
+        - Authors.contains("DeepSeek")

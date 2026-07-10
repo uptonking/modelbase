@@ -1,0 +1,47 @@
+filters:
+  and:
+    - file.tags.contains("ModelFamily")
+properties:
+  file.name:
+    displayName: Model Series
+views:
+  - type: table
+    name: Model Families
+    groupBy:
+      property: Authors
+      direction: ASC
+    order:
+      - file.name
+      - Models
+      - Initial Release Date
+      - Model Guides
+      - Collection URL
+    columnSize:
+      file.name: 145
+      note.Models: 322
+      note.Initial Release Date: 134
+      note.Model Guides: 216
+  - type: list
+    name: Model Family List
+    order:
+      - file.name
+      - Models
+      - Authors
+      - Initial Release Date
+      - Model Guides
+      - Collection URL
+    indentProperties: true
+    markers: none
+  - type: cards
+    name: Model Families Card
+    groupBy:
+      property: Authors
+      direction: ASC
+    order:
+      - file.name
+      - Models
+      - Authors
+      - Initial Release Date
+      - Model Guides
+      - Technical Report
+    cardSize: 560

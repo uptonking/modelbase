@@ -1,0 +1,33 @@
+filters:
+  and:
+    - file.tags.contains("news")
+views:
+  - type: table
+    name: Latest
+    order:
+      - file.name
+      - Model Name
+      - Status
+      - Provider
+      - Start Date
+      - News URL
+    sort:
+      - property: Start Date
+        direction: DESC
+    limit: 10
+    columnSize:
+      file.name: 241
+      note.Model Name: 127
+      note.status: 74
+  - type: list
+    name: news list
+  - type: cards
+    name: news card
+    order:
+      - file.name
+      - Status
+      - Provider
+      - Start Date
+      - News URL
+    cardSize: 590
+    imageAspectRatio: 0.95

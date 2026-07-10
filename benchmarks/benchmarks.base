@@ -1,0 +1,78 @@
+filters:
+  and:
+    - file.tags.contains("bench")
+properties:
+  note.Claude Fable 5:
+    displayName: Fable 5
+  note.Claude Opus 4.8:
+    displayName: Opus 4.8
+  note.Claude Opus 4.7:
+    displayName: Opus 4.7
+  note.Claude Sonnet 5:
+    displayName: Sonnet 5
+  note.Claude Sonnet 4.6:
+    displayName: Sonnet 4.6
+  note.DeepSeek-V4-Flash:
+    displayName: DS-V4-Flash
+  note.DeepSeek-V4-Pro:
+    displayName: DS-V4-Pro
+views:
+  - type: table
+    name: Popular Models
+    order:
+      - file.name
+      - Claude Fable 5
+      - Claude Opus 4.8
+      - Claude Sonnet 4.6
+      - GPT-5.5
+      - GLM-5.2
+      - Gemini 3.1 Pro
+      - Kimi K2.6
+      - DeepSeek-V4-Pro
+      - MiniMax M3
+      - GPT-5.4
+    sort:
+      - property: Claude Opus 4.8
+        direction: ASC
+      - property: file.name
+        direction: ASC
+      - property: Claude Fable 5
+        direction: DESC
+    columnSize:
+      file.name: 192
+      note.Claude Fable 5: 85
+      note.Claude Opus 4.8: 103
+      note.Claude Sonnet 4.6: 98
+      note.GPT-5.5: 93
+      note.GLM-5.2: 91
+      note.Gemini 3.1 Pro: 115
+      note.Kimi K2.6: 98
+      note.DeepSeek-V4-Pro: 110
+      note.MiniMax M3: 126
+  - type: table
+    name: All Models
+  - type: table
+    name: Best Models
+    order:
+      - file.name
+      - Claude Fable 5
+      - Claude Opus 4.8
+      - Claude Opus 4.7
+      - GPT-5.5
+      - GLM-5.2
+      - Gemini 3.1 Pro
+    sort:
+      - property: Kimi K2.6
+        direction: ASC
+      - property: file.name
+        direction: ASC
+      - property: Claude Fable 5
+        direction: DESC
+    columnSize:
+      file.name: 171
+      note.Claude Fable 5: 96
+      note.Claude Opus 4.8: 94
+      note.Claude Opus 4.7: 91
+      note.GPT-5.5: 88
+      note.GLM-5.2: 88
+      note.Gemini 3.1 Pro: 148
